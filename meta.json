@@ -17,6 +17,11 @@
       "use": "Open race/?chat=channel. Copy the chat object for a chat-command game; it reads display names, mods and the broadcaster"
     },
     {
+      "what": "Twitch emote powers: counts how many different viewers post the same emote (Twitch emote tags and BetterTTV names) and fires an event for everybody, scaled to how many people are taking part",
+      "where": "race/index.html (emotes, POWERS, needPow)",
+      "use": "Call emotes(user, name, text, emotesTag) for each chat line; list the emote names for each power in POWERS"
+    },
+    {
       "what": "Phone dress-up page that turns choices into one line to paste in Twitch chat, with no login or server",
       "where": "closet/index.html; reader is readWear in race/index.html",
       "use": "Pattern for letting viewers customize something in a stream game; the lobby draws a QR code to it (QR, qr)"

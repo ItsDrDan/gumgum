@@ -14,7 +14,9 @@ Up to 100 racers. Chat types `!race` to join, then `!boost`, `!hork`, `!stretch`
 
 URL options: `?chat=channel` connects chat (read only, no login), `?auto=1` keeps races going, `?bots=12` adds practice racers, `?mute=1` starts silent. Looks are saved in the browser, with a backup button. It has no voice clips.
 
-There are 160 looks. Some unlock by racing, winning, finishing in the top 3, landing horks, tangling or coming last, and every winner opens a prize crate with one random locked look. Unlocks live only in the streamer's browser.
+Racers pick up item boxes and type `!use`; an unused item fires by itself after 11 seconds. When enough different people post the same channel emote during a race (about 1 in 5 of those taking part), it sets off a power that hits everybody. The lists are `ITEMS` and `POWERS` in the page. Emote pictures load from Twitch and BetterTTV, with drawings as a fallback, and are not stored here. People who chat without racing show up in the stands as gremlins with their names. The controls panel has a button that sets off a random power.
+
+There are 162 looks. Some unlock by racing, winning, finishing in the top 3, landing horks, tangling or coming last, and every winner opens a prize crate with one random locked look. Unlocks live only in the streamer's browser.
 
 ## GumGum's Closet (`closet/`)
 
