@@ -6,6 +6,8 @@ One file (`index.html`), no build step, all art drawn in code. Lore from the [Va
 
 URL options: `?chat=channel` connects Twitch chat (read only), `?mute=1` starts silent, `?ch=1` to `?ch=7` starts at a chapter, `?nocut=1` skips the cutscenes, `?auto=1` runs the test bot.
 
+Chat gremlins and mystery boxes appear in every chapter (`newGrem`, `BOX` in the page). With chat connected, gremlins borrow the names of people who chatted lately. When about 1 in 5 of the people chatting post the same channel emote, it sets off a power (`POWERS`, `emotes`). Emote pictures load from Twitch and BetterTTV, with drawings as a fallback, and are not stored here.
+
 ## GumGum Grand Prix (`race/`)
 
 A race that Twitch chat plays by typing: https://itsdrdan.github.io/gumgum/race/
