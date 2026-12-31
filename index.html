@@ -132,7 +132,7 @@ const S={ctx:null,on:Q.get('mute')!=='1',next:0,step:0,
 };
 /* Real sound clips replace the made-up noises. Put files in sounds/ and list them in sounds/clips.json:
    {"hork":["hork1.mp3","hork2.mp3"],"meow":["merlin.mp3"]}. Slots: hork gulp babble bonk meow horn fan sad trevor hug.
-   Voice lines (one at a time, the music dips under them, see VO): v_wiener (hot dogs) v_eat (any bite, about 1 in 30)
+   Voice lines (one at a time, the music dips under them, see VO): v_wiener (hot dogs) v_eat (any bite, about 1 in 200, at most every 2 minutes)
    v_sink (first chunk) v_plump (mayo) v_squirt (Dew) v_huge (half the planet wrapped) v_hit (first hit in a chapter) v_lose (later hits) v_hug1 v_hug2 (St. Merlin)
    v_vote (chat votes) v_space (leaving Earth) v_feast (the feast scene) and the Easter eggs v_trombone v_toilet v_hands. window.CLIPDATA = {list, files:{name: base64}} works without a server. */
 const CLIP={buf:{},list:null,async load(){if(this.list||!S.ctx||(location.protocol==='file:'&&!window.CLIPDATA))return;this.list={};const X=window.CLIPDATA;if(X){for(const k in X.list)for(const f of X.list[k])try{const a=Uint8Array.from(atob(X.files[f]),c=>c.charCodeAt(0)).buffer,b=await new Promise((y,n)=>S.ctx.decodeAudioData(a,y,n));(this.buf[k]=this.buf[k]||[]).push(b)}catch(e){}return}try{const q=await fetch('sounds/clips.json');if(!q.ok)return;const j=await q.json();for(const k in j)for(const f of j[k]){try{const a=await(await fetch('sounds/'+encodeURIComponent(f))).arrayBuffer();const b=await new Promise((y,n)=>S.ctx.decodeAudioData(a,y,n));(this.buf[k]=this.buf[k]||[]).push(b)}catch(e){}}}catch(e){}},
@@ -234,7 +234,7 @@ function eat(it){const g=G,L=LV[g.c.play];S.gulp();chew(it);g.combo=g.ct>0?g.com
  if(id==='dew')g.caf=Math.min(1,g.caf+.018);if(L&&L.ate)L.ate(g,it);if(!it.extra&&!L)spawn();hud()}
 function chew(it){const g=G,id=g.c.id;if(it.k==='wiener'&&VO.play('v_wiener',.6,25))return;
  if(id==='mayo'){if(it.k==='chunk'&&!g.sunk){if(VO.play('v_sink',1,0,true))g.sunk=1;return}if(VO.play('v_plump',.12,20))return}
- if(id==='dew'&&it.k==='dew'&&VO.play('v_squirt',.12,14))return;VO.play('v_eat',1/30,10)}
+ if(id==='dew'&&it.k==='dew'&&VO.play('v_squirt',.12,14))return;VO.play('v_eat',1/200,120)}
 /* Easter eggs: one mini trombone, one toilet and one pair of tiny hands per journey, each hidden in its own random chapter */
 const EGG={trombone:['v_trombone','You ate a mini trombone. It is still playing in there.'],toilet:['v_toilet','A toilet. A pile right next to it. So close. No further questions.'],hands:['v_hands','You have tiny hands now. Nobody can take this from you.']};
 function eggs(){const g=G;if(!run.eggs){const q=[0,1,2,3,4,5].sort(()=>R()-.5);run.eggs={trombone:q[0],toilet:q[1],hands:q[2]};save()}g.eggs=[];for(const k in EGG)if(run.eggs[k]===lvl){const p=spot(380)||spot(200);if(p)g.eggs.push({k,x:p.x,y:p.y,got:false})}}
