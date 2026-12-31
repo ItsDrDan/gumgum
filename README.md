@@ -10,9 +10,15 @@ URL options: `?chat=channel` connects Twitch chat (read only), `?mute=1` starts 
 
 A race that Twitch chat plays by typing: https://itsdrdan.github.io/gumgum/race/
 
-Up to 100 racers. Chat types `!race` to join, then `!boost`, `!hork`, `!stretch`, `!cheer name` and `!cheer harlow`, and dresses up with `!color`, `!hat`, `!outfit`, `!pattern`, `!eyes` and `!random`. The streamer and mods type `!start`, `!go`, `!stop` or `!kick name`. Press C for the controls.
+Up to 100 racers. Chat types `!race` to join, then `!boost`, `!hork`, `!stretch`, `!cheer name` and `!cheer harlow`, and dresses up with `!color`, `!hat`, `!outfit`, `!pattern`, `!eyes` and `!random`. `!wear pirate` puts on a whole costume and `!unlocks` shows what a viewer is closest to earning. The streamer and mods type `!start`, `!go`, `!stop` or `!kick name`. Press C for the controls.
 
 URL options: `?chat=channel` connects chat (read only, no login), `?auto=1` keeps races going, `?bots=12` adds practice racers, `?mute=1` starts silent. Looks are saved in the browser, with a backup button. It has no voice clips.
+
+There are 160 looks. Some unlock by racing, winning, finishing in the top 3, landing horks, tangling or coming last, and every winner opens a prize crate with one random locked look. Unlocks live only in the streamer's browser.
+
+## GumGum's Closet (`closet/`)
+
+A phone page for viewers: https://itsdrdan.github.io/gumgum/closet/ (the lobby shows a QR code for it). They dress up a GumGum and copy one line, such as `!wear teal cow mayo robe hearts`, to paste in chat. The order is color, pattern, hat, outfit, eyes. The page sends nothing anywhere and cannot tell what a viewer has unlocked. It shares its drawings and look names with `race/index.html`, so always publish the two together.
 
 ## Adding real sound clips
 

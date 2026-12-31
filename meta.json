@@ -15,6 +15,11 @@
       "what": "GumGum Grand Prix: a race for up to 100 players controlled by Twitch chat commands, with saved looks, unlocks, moderator commands and practice racers",
       "where": "race/index.html (chat, command, race)",
       "use": "Open race/?chat=channel. Copy the chat object for a chat-command game; it reads display names, mods and the broadcaster"
+    },
+    {
+      "what": "Phone dress-up page that turns choices into one line to paste in Twitch chat, with no login or server",
+      "where": "closet/index.html; reader is readWear in race/index.html",
+      "use": "Pattern for letting viewers customize something in a stream game; the lobby draws a QR code to it (QR, qr)"
     }
   ]
 }
