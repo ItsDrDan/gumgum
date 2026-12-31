@@ -3,45 +3,48 @@
   "weiners.m4a"
  ],
  "v_eat": [
-  "open-wide.m4a",
-  "plump.m4a"
+  "open-wide.m4a"
  ],
- "v_long": [
-  "hyuge.m4a"
- ],
- "v_lose": [
-  "get-them-out.m4a",
-  "make-fun-of-him.m4a",
-  "dw2d.m4a"
- ],
- "v_hork": [
-  "squirt.m4a"
- ],
- "v_boost": [
-  "eagle-sweat.m4a"
- ],
- "v_win": [
-  "punchline.m4a"
- ],
- "v_bite": [
+ "v_sink": [
   "sinkyoteeth.m4a"
  ],
- "v_hug": [
+ "v_plump": [
+  "plump.m4a"
+ ],
+ "v_squirt": [
+  "squirt.m4a"
+ ],
+ "v_huge": [
+  "hyuge.m4a"
+ ],
+ "v_hit": [
+  "fmd.m4a"
+ ],
+ "v_lose": [
+  "dw2d.m4a"
+ ],
+ "v_hug1": [
   "bubbies.m4a"
  ],
- "v_tiny": [
+ "v_hug2": [
+  "butthoooole.m4a"
+ ],
+ "v_vote": [
+  "we-need-you.m4a"
+ ],
+ "v_space": [
+  "vta.m4a"
+ ],
+ "v_trombone": [
+  "get-them-out.m4a"
+ ],
+ "v_toilet": [
+  "dani-confession.m4a"
+ ],
+ "v_hands": [
   "tinyhands.m4a"
  ],
  "v_feast": [
   "what-do-u-need.m4a"
- ],
- "v_join": [
-  "we-need-you.m4a"
- ],
- "v_butt": [
-  "butthoooole.m4a"
- ],
- "v_cult": [
-  "vta.m4a"
  ]
 }
