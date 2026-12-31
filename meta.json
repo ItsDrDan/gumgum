@@ -10,6 +10,11 @@
       "what": "Read-only Twitch chat link: anonymous, no login, auto-reconnect; viewers vote on choices and trigger events",
       "where": "index.html (chat, tally)",
       "use": "Copy the chat object; call chat.join(channel). Needs a page that allows WebSockets to irc-ws.chat.twitch.tv"
+    },
+    {
+      "what": "GumGum Grand Prix: a race for up to 100 players controlled by Twitch chat commands, with saved looks, unlocks, moderator commands and practice racers",
+      "where": "race/index.html (chat, command, race)",
+      "use": "Open race/?chat=channel. Copy the chat object for a chat-command game; it reads display names, mods and the broadcaster"
     }
   ]
 }

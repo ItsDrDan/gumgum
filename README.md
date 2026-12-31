@@ -6,6 +6,14 @@ One file (`index.html`), no build step, all art drawn in code. Lore from the [Va
 
 URL options: `?chat=channel` connects Twitch chat (read only), `?mute=1` starts silent, `?ch=1` to `?ch=7` starts at a chapter, `?nocut=1` skips the cutscenes, `?auto=1` runs the test bot.
 
+## GumGum Grand Prix (`race/`)
+
+A race that Twitch chat plays by typing: https://itsdrdan.github.io/gumgum/race/
+
+Up to 100 racers. Chat types `!race` to join, then `!boost`, `!hork`, `!stretch`, `!cheer name` and `!cheer harlow`, and dresses up with `!color`, `!hat`, `!outfit`, `!pattern`, `!eyes` and `!random`. The streamer and mods type `!start`, `!go`, `!stop` or `!kick name`. Press C for the controls.
+
+URL options: `?chat=channel` connects chat (read only, no login), `?auto=1` keeps races going, `?bots=12` adds practice racers, `?mute=1` starts silent. Looks are saved in the browser, with a backup button. It has no voice clips.
+
 ## Adding real sound clips
 
 Put short mp3, m4a or wav files in `sounds/` and list them by slot in `sounds/clips.json`, for example `{"hork": ["hork1.mp3", "hork2.mp3"], "meow": ["merlin.mp3"]}`. A clip replaces the made-up noise for that slot, and a slot with several clips picks one at random.
