@@ -35,7 +35,7 @@ button{cursor:pointer}
 #hud #top{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
 .sm{min-width:46px;height:46px;padding:0 12px;border:3px solid var(--ink);border-radius:14px;background:var(--cream);font-weight:900;font-size:15px}
 #hud #act{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:12px;pointer-events:auto;align-items:flex-end}
-.big{width:92px;height:92px;border-radius:50%;border:5px solid var(--wine);background:var(--gold);font:400 17px/1 Chango,Impact,sans-serif;color:var(--wine);touch-action:none}
+.big{width:92px;height:92px;border-radius:50%;border:5px solid var(--wine);background:var(--gold);font:400 17px/1 Chango,Impact,sans-serif;color:var(--wine);touch-action:none;padding:0;text-align:center}
 .big#zoom{background:var(--pink);color:#fff;-webkit-text-stroke:4px var(--wine);paint-order:stroke fill;font-size:12px;padding:0}
 .big:active,.big.on{transform:scale(.93)}
 .big small{display:block;font:900 11px/1 Nunito,sans-serif;margin-top:5px;-webkit-text-stroke:0;color:var(--wine)}
@@ -84,7 +84,7 @@ input#chan{width:100%;border:4px solid var(--wine);border-radius:14px;background
 @media(max-height:480px){#cut .cap{min-height:70px;padding-top:8px;padding-bottom:10px;font-size:17px}}
 @media(max-width:560px){.big{width:78px;height:78px;font-size:15px}.big#zoom{font-size:10px}#hud #top{flex-direction:column;align-items:stretch}#len{font-size:26px;-webkit-text-stroke-width:7px}#hk{display:none}#hud #zm{width:168px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 88px)}#hud #toast{bottom:auto;top:178px;max-width:86vw;width:max-content}#hud #chatpill{max-width:44vw;font-size:12px}#hint{display:none}.cmds{columns:1}}
 @media(pointer:coarse){.big small{display:none}}
-@media(max-height:480px){#hud #toast{bottom:14px}#goal{margin-top:4px}#title h1{font-size:72px}#title p{margin-top:6px}}
+@media(max-height:480px){#hud #toast{bottom:14px}#screen{padding:10px}.card{padding:14px 24px}.card h2{font-size:28px;margin-bottom:6px}.card p{margin-bottom:8px}.link{padding:9px 12px;margin-top:2px}#goal{margin-top:4px}#title h1{font-size:72px}#title p{margin-top:6px}}
 </style>
 </head>
 <body>
@@ -607,7 +607,7 @@ function show(html,dim=true){scr.hidden=!html;scr.className=dim?'dim':'';scr.inn
 function title(){mode='title';$('#hud').hidden=true;const s=load();show(`<div id="title"><h1>GUMGUM<span>The Longening</span></h1><p>A hot pink long furby showed up on a doorstep. It got longer.<br>An interactive journey to an art store that does not exist.</p><div class="row"><button class="go" id="new" data-first>${s?'Start over':'Open the box'}</button>${s?'<button class="go" id="cont">Continue: '+CH[s.lvl].name+'</button>':''}<button class="go alt" id="chatb">${chat.ok?'Chat is connected':'Let Twitch chat play'}</button></div><p class="legal">A fan game for the ValoraPlays community. ${pick(LEGAL)}</p></div>`,false);
  $('#new').onclick=()=>{S.init();S.babble();run={tags:{chaos:0,cozy:0,cult:0},last:'cozy',trev:[],horks:0,bites:0,secs:0,ate:0};intro(0)};if(s)$('#cont').onclick=()=>{S.init();run=s.run;intro(s.lvl)};$('#chatb').onclick=()=>chatScreen(title)}
 function intro(i){lvl=i;save();$('#hud').hidden=true;play(CH[i].id,()=>card(i))}
-function card(i){lvl=i;mode='intro';$('#hud').hidden=true;const c=CH[i];show(`<div class="card"><p class="when">Chapter ${i+1} of 7. ${c.when}</p><h2>${c.name}</h2><p class="goal">${c.goal}</p>${i?'':'<p class="legal">Move the mouse or drag a finger to steer (or use the arrow keys). Hold Space for ZOOMIES. Press H to HORK at anyone who deserves it. You cannot die. You can only be less long.</p>'}<button class="go" id="g" data-first>${c.go}</button>${CUT[c.id]?'<button class="link" id="rw">Watch the scene again</button>':''}</div>`);$('#rw').onclick=()=>play(c.id,()=>card(i));$('#g').onclick=()=>start(i)}
+function card(i){lvl=i;mode='intro';$('#hud').hidden=true;const c=CH[i];show(`<div class="card"><p class="when">Chapter ${i+1} of 7. ${c.when}</p><h2>${c.name}</h2><p class="goal">${c.goal}</p>${i?'':'<p class="legal">'+(matchMedia('(pointer:coarse)').matches?'Drag a finger anywhere to steer. Hold the ZOOMIES button to go fast. Tap HORK at anyone who deserves it.':'Move the mouse to steer (or use the arrow keys). Hold Space for ZOOMIES. Press H to HORK at anyone who deserves it.')+' You cannot die. You can only be less long.</p>'}<button class="go" id="g" data-first>${c.go}</button>${CUT[c.id]?'<button class="link" id="rw">Watch the scene again</button>':''}</div>`);$('#rw').onclick=()=>play(c.id,()=>card(i));$('#g').onclick=()=>start(i)}
 function after(){lvl<6?forkScreen():ending()}
 let vote=null;
 function forkScreen(){mode='fork';$('#hud').hidden=true;const f=FORK[lvl];show(`<div class="card"><p class="when">You are now ${fmt(CH[lvl].L[1])} long.</p><h2>${f.h}</h2><p>${f.t}</p>${f.o.map((o,i)=>`<button class="opt" data-i="${i}"><i></i><span class="n">${i+1}</span><span class="t">${o[0]}<small>${o[1]}</small></span><span class="v"></span></button>`).join('')}${chat.ok?'<p class="when" id="vt" style="margin-top:14px"></p>':''}</div>`);
